@@ -9,7 +9,7 @@
 .player-tile .identity b{font-size:clamp(12px,2.5vw,17px)}
 .player-tile .caption{position:absolute;left:5%;right:5%;top:62%;border-radius:3px;background:#13181ef0;line-height:1.2;padding:2px 1px;font-size:clamp(9px,1.5vw,11px)}
 .club-row{border-bottom:1px solid #344650;padding:4px 0}.club-row label.pick{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;margin:0}.pick input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:#62deb0}.pick span{display:grid;gap:3px}.club-row details{margin:0 0 5px 32px}.club-row summary{font-size:12px}
-.club-rule{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:8px}.club-rule label{min-width:0}#clubHint{display:block;margin:4px 0 8px}</style></head><body><header><div><small style="color:var(--accent);letter-spacing:2px">AURORA 21 / OFFLINE TOOL</small><h1>SBC Lab</h1></div><div><div id="dbLabel" class="muted"></div><button id="install" hidden>Install app</button><small id="offlineStatus" style="display:block"></small></div></header><main><aside><section class="panel"><h2>Challenge settings</h2><div class="club-rule"><label>Club<input id="clubName" list="clubSuggestions" placeholder="e.g. Man City" autocomplete="off"></label><datalist id="clubSuggestions"></datalist><label>Min players<input id="minClub" type="number" min="0" max="11" value="0"></label></div><button type="button" id="clubXI" title="Start a new challenge requiring 11 players from this club">New club XI</button><small id="clubHint" role="status"></small><details id="voicePanel"><summary>Import screenshot or dictate rules</summary><label>Read challenge screenshot<input type="file" accept="image/*" id="shot"></label><small id="ocrStatus">Review the extracted text before applying rules.</small>
+.club-rule{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:8px}.club-rule label{min-width:0}#clubHint{display:block;margin:4px 0 8px}</style></head><body><header><div><small style="color:var(--accent);letter-spacing:2px">AURORA 21 / OFFLINE TOOL</small><h1>SBC Lab</h1></div><div><div id="dbLabel" class="muted"></div><button id="install" hidden>Install app</button><small id="offlineStatus" style="display:block"></small></div></header><main><aside><section class="panel"><h2>Challenge settings</h2><label class="inline"><input id="useClub" type="checkbox" aria-controls="clubFields">Require players from a specific club</label><div id="clubFields" hidden><div class="club-rule"><label>Club<input id="clubName" list="clubSuggestions" placeholder="e.g. Man City" autocomplete="off"></label><datalist id="clubSuggestions"></datalist><label>Min players<input id="minClub" type="number" min="0" max="11" value="0"></label></div><button type="button" id="clubXI" title="Start a new challenge requiring 11 players from this club">New club XI</button><small id="clubHint" role="status"></small></div><details id="voicePanel"><summary>Import screenshot or dictate rules</summary><label>Read challenge screenshot<input type="file" accept="image/*" id="shot"></label><small id="ocrStatus">Review the extracted text before applying rules.</small>
 <p>Say one rule at a time, or separate rules with “and”. Try “rating eighty-five and exactly four leagues and max three players from the same league”.</p>
 <button id="dictate" type="button">Start dictation</button>
 <label for="voiceText">Spoken rules</label><textarea id="voiceText" rows="3" placeholder="You can also type or use your keyboard microphone."></textarea>
@@ -321,7 +321,7 @@ function updateCounter(done,effort){
 }
 function clearResult(){$('workbench').replaceChildren();$('shareLink').disabled=$('reserve').disabled=true;if(searchSave){searchSave=null;persistSearch();}best=null;updateCounter(0,1);$('shareFallback').hidden=true;for(let id of ['cost','outRating','outChem'])$(id).textContent='—';$('results').innerHTML='';$('checks').innerHTML='';$('shareSquad').disabled=$('download').disabled=$('copy').disabled=true;$('resultNote').textContent='No qualifying squad yet.';let f=formations[$('formation').value];try{renderPitch(f,readEdges(f))}catch{renderPitch(f,[])}}
 function setFormation(){$('edges').value=formations[$('formation').value].edges;clearResult();}
-function preset(){let p=$('preset').value;if(p==='custom')return;for(const k of ['minRare','minTotw','minClub'])$(k).value=0;$('clubName').value=$('uncheckedRules').value='';$('leaguesMode').value=$('nationsMode').value='exact';let a=p==='nosafe'?['4332',85,92,5,6,3,11,11]:['352',84,93,4,6,11,2,11];['formation','rating','chem','leagues','nations','maxNation','maxClub','maxLeague'].forEach((k,i)=>$(k).value=a[i]);setFormation()}
+function preset(){let p=$('preset').value;if(p==='custom')return;syncClubRule(false);for(const k of ['minRare','minTotw','minClub'])$(k).value=0;$('clubName').value=$('uncheckedRules').value='';$('leaguesMode').value=$('nationsMode').value='exact';let a=p==='nosafe'?['4332',85,92,5,6,3,11,11]:['352',84,93,4,6,11,2,11];['formation','rating','chem','leagues','nations','maxNation','maxClub','maxLeague'].forEach((k,i)=>$(k).value=a[i]);setFormation()}
 function showResult(m){best=m;let {squad,metrics:t}=m,f=active.f,req=active.req;$('cost').textContent=fmt(t.total??t.cost);$('outRating').textContent=t.rating;$('outChem').textContent=t.chem+'/100';renderPitch(f,active.edges,squad,t);let checks=[['Rating',t.rating,t.rating>=req.rating],['Model chemistry',t.chem,t.chem>=req.chem],['Leagues',t.leagues,countOK(t.leagues,req.leagues,req.leaguesMode)],['Nations',t.nations,countOK(t.nations,req.nations,req.nationsMode)],['Max same league',t.maxLeague,t.maxLeague<=req.maxLeague],['Max same nation',t.maxNation,t.maxNation<=req.maxNation],['Max same club',t.maxClub,t.maxClub<=req.maxClub],['Rare Gold',t.rare||0,(t.rare||0)>=(req.minRare||0)],['TOTW',t.totw||0,(t.totw||0)>=(req.minTotw||0)],['Required club',t.named||0,(t.named||0)>=(req.minClub||0)],['Unavailable cards',t.flagged||0,!t.flagged],['Modifier items',t.items||0,(t.items||0)<=(req.modLimit??44)],['Unique players',11-t.dup,!t.dup]];if(!t.valid)checks.forEach(c=>{if(!c[2])c[0]+=' (target '+({'Rare Gold':req.minRare,TOTW:req.minTotw,'Required club':req.minClub,'Unavailable cards':0,Rating:req.rating,'Model chemistry':req.chem,Leagues:req.leagues,Nations:req.nations,'Max same league':req.maxLeague,'Max same nation':req.maxNation,'Max same club':req.maxClub,'Unique players':11,'Modifier items':req.modLimit}[c[0]])+')'});$('checks').innerHTML=checks.map(([k,v,ok])=>`<span class="check ${ok?'good':'bad'}">${ok?'✓':'✗'} ${k}: ${v}</span>`).join('');$('results').innerHTML=squad.map((p,i)=>`<tr><td>${f.slots[i][0]}</td><td><a href="${esc(safeURL(p.url))}" target="_blank" rel="noopener">${esc(p.name)}</a><br><small>${esc(p.id)}</small></td><td>${p.rating}</td><td>${esc(p.modifierPath || p.pos)}${(p.modifierPath || p.pos).split(" → ").pop() !== f.slots[i][0] ? "<br><small>Played at "+esc(f.slots[i][0])+"</small>" : ""}</td><td>${esc(p.nation)}</td><td>${esc(p.league)}<br><small>${esc(p.club)}</small></td><td>${t.individual[i]}</td><td>${p.owned?'Owned · 0':fmt(p.price)}</td></tr>`).join('');$('resultNote').textContent='Passes the selected local model. Verify chemistry and current prices in Aurora. Best found, not proven optimal.';$('shareSquad').disabled=$('download').disabled=$('copy').disabled=false;if(!t.valid)$('resultNote').textContent='Squad has unmet requirements. See the failed checks above.';if(req.uncheckedRules)$('resultNote').textContent+=' Partial rules checked. Verify: '+req.uncheckedRules;refreshBench();}
 function finish(message){if(searchSave){searchSave.running=false;searchSave.checkpoint=null;persistSearch();}if(worker){worker.terminate();worker=null;}$('solve').disabled=false;$('stop').disabled=true;for(let el of document.querySelectorAll('aside input,aside select,aside textarea'))el.disabled=false;lookup();$('status').textContent=message;}
 function candidates(listed, include=[]){
@@ -332,6 +332,12 @@ function candidates(listed, include=[]){
  const blocked=(!owned&&(!p.price||(listed&&!/\b[1-9]\d*\s+listed\b/i.test(p.listing))))||copies==='keep'||(used>0&&!owned)||[p.league,p.rarity].some(x=>protectedNames.includes(x.toLowerCase()));
  return {...p,owned,blocked,available:/\b[1-9]\d*\s+listed\b/i.test(p.listing)};}).filter(p=>include.includes(String(p.id))||(!p.blocked&&(p.owned||p.price>0)&&(!listed||p.owned||p.available)));
  let maps=[new Map(),new Map(),new Map(),new Map()];let index=(m,k)=>{if(!m.has(k))m.set(k,m.size);return m.get(k)};players=players.map(p=>({...p,n:index(maps[0],p.nation),l:index(maps[1],p.league),c:index(maps[2],p.club),u:index(maps[3],p.assetId||p.name.normalize('NFKD').replace(/\p{Diacritic}/gu,'').toLowerCase()+'|'+p.nation)}));return players;}
+function syncClubRule(enabled){
+ $('useClub').checked=Boolean(enabled);
+ $('clubFields').hidden=!enabled;
+ if(!enabled){$('minClub').value=0;$('clubName').value='';$('clubHint').textContent='';}
+}
+$('useClub').onchange=()=>{syncClubRule($('useClub').checked);clearResult();saveLocal();};
 $('clubXI').onclick=()=>{
  if(worker)return;
  const name=canonicalClub($('clubName').value);
@@ -344,7 +350,14 @@ $('clubName').addEventListener('input',()=>{$('clubHint').textContent='';});
 function start(resume=false){resume=resume===true;try{if(!resume)applyQuotes();let f=formations[$('formation').value],edges=readEdges(f),req={};for(let id of ['rating','chem','leagues','nations','maxNation','maxClub','maxLeague']){if(!$(id).checkValidity()||$(id).value==='')throw Error('Invalid value: '+id);req[id]=Number($(id).value);}for(let id of ['outOfPosition','modifiers','related','loyalty'])req[id]=$(id).checked;for(const k of ['leagues','nations'])req[k+'Mode']=$(k+'Mode').value;
  req.modPrice=Number($('modPrice').value);req.modLimit=$('modLimit').value===''?44:Number($('modLimit').value);
  if(!$('modPrice').checkValidity()||!$('modLimit').checkValidity())throw Error('Check modifier price and limit.');
- for(const k of ['minRare','minTotw','minClub']){if(!$(k).checkValidity())throw Error('Card counts must be 0–11.');req[k]=Number($(k).value);}req.clubName=canonicalClub($('clubName').value)||'';if(req.minClub&&!req.clubName)throw Error('Choose a club from the suggestions.');if(req.clubName)$('clubName').value=req.clubName;req.uncheckedRules=$('uncheckedRules').value;if(req.minClub&&!req.clubName)throw Error('Enter the required club name.');
+ for(const k of ['minRare','minTotw']){if(!$(k).checkValidity())throw Error('Card counts must be 0–11.');req[k]=Number($(k).value);}
+ req.minClub=0;req.clubName='';
+ if($('useClub').checked){
+   if(!$('minClub').checkValidity())throw Error('Club minimum must be 0–11.');
+   req.minClub=Number($('minClub').value);
+   if(req.minClub){req.clubName=canonicalClub($('clubName').value);if(!req.clubName)throw Error('Choose a club or turn off the club requirement.');$('clubName').value=req.clubName;}
+ }
+ req.uncheckedRules=$('uncheckedRules').value;
  req.rates={};for(const line of $('rates').value.split(/[,\n]/).filter(l=>l.trim())){const m=line.trim().toUpperCase().match(/^([A-Z]{2,3})\s*(?:→|TO|-)\s*([A-Z]{2,3})\s*=\s*(\d{1,6})$/);if(!m)throw Error('Enter modifier prices like CF to ST = 500');req.rates[m[1]+'-'+m[2]]=+m[3];}
  let players=candidates($('listed').checked);
  if(req.minClub){
@@ -397,7 +410,7 @@ $('preset').onchange=preset;$('formation').onchange=()=>{$('preset').value='cust
 
 // Persist imported database and settings on this device.
 const storageKey='aurora-pwa-v1';
-const settingIDs=['uncheckedRules','minRare','minTotw','minClub','clubName','leaguesMode','nationsMode','modLimit','modPrice','rates','protect','preset','formation','rating','chem','leagues','nations','maxNation','maxClub','maxLeague','effort','outOfPosition','modifiers','related','loyalty','listed','edges'];
+const settingIDs=['useClub','uncheckedRules','minRare','minTotw','minClub','clubName','leaguesMode','nationsMode','modLimit','modPrice','rates','protect','preset','formation','rating','chem','leagues','nations','maxNation','maxClub','maxLeague','effort','outOfPosition','modifiers','related','loyalty','listed','edges'];
 function saveLocal(){try{localStorage.setItem(storageKey,JSON.stringify({datasetVersion:3,db,customDatabase,priceStamp,settings:Object.fromEntries(settingIDs.map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value]))}));}catch(e){console.warn('Local storage unavailable',e);}}
 updateDB();preset();
 try{const saved=JSON.parse(localStorage.getItem(storageKey)||'null');if(saved){if(Array.isArray(saved.db)&&saved.db.length){
@@ -405,7 +418,7 @@ try{const saved=JSON.parse(localStorage.getItem(storageKey)||'null');if(saved){i
  if(saved.datasetVersion===2)for(const row of saved.db){const key=row.id+'|'+(row.price||'')+'|'+row.name+'|'+(row.listing||'')+'\n';for(let i=0;i<key.length;i++)fingerprint=Math.imul(fingerprint^key.charCodeAt(i),16777619)>>>0;}
  customDatabase=saved.datasetVersion===2?fingerprint!==1065428754:!!saved.customDatabase;
  if(customDatabase||(saved.datasetVersion===3&&Date.parse(saved.priceStamp)>=Date.parse(priceStamp))){db=saved.db.map(p=>({...knownCards.get(p.id),...p}));if(!customDatabase)priceStamp=saved.priceStamp;}
-}for(const id of settingIDs){if(saved.settings?.[id]!==undefined){if($(id).type==='checkbox')$(id).checked=saved.settings[id];else $(id).value=saved.settings[id];}}const key=$('formation').value;if(previousLinks[key]&&$('edges').value===previousLinks[key])$('edges').value=formations[key].edges;updateDB();clearResult();}}catch(e){console.warn('Could not restore settings',e);}
+}for(const id of settingIDs){if(saved.settings?.[id]!==undefined){if($(id).type==='checkbox')$(id).checked=saved.settings[id];else $(id).value=saved.settings[id];}}syncClubRule(saved.settings?.useClub===true);const key=$('formation').value;if(previousLinks[key]&&$('edges').value===previousLinks[key])$('edges').value=formations[key].edges;updateDB();clearResult();}}catch(e){console.warn('Could not restore settings',e);}
 try{
  let saved=JSON.parse(localStorage.getItem(progressKey)||'null');
  if(!saved){const old=JSON.parse(localStorage.getItem('aurora-search-v1')||'null');if(old){saved={...old,checkpoint:null,done:old.running?0:old.done};localStorage.setItem(progressKey,JSON.stringify(saved));localStorage.removeItem('aurora-search-v1');}}
@@ -425,7 +438,7 @@ try{
      inspectSquad(saved.best.squad.map(p=>String(p.id)),null,data=>{choose(data.result);$('status').textContent='Saved squad checked with updated chemistry.';});
    }else if(saved.best)showResult(saved.best);
    updateCounter(saved.done,saved.effort);
-   if(saved.running)start(true);
+   if(saved.running){if(active.req.minClub){syncClubRule(true);$('clubName').value=active.req.clubName;$('minClub').value=active.req.minClub;}start(true);}
    else if(saved.effort===-1&&saved.best?.metrics.valid){$('progress').value=1;$('status').textContent='First qualifying squad restored.';}else $('status').textContent=saved.best?'Saved squad restored.':'Saved search restored.';
  }
 }catch(error){console.warn('Could not restore search',error);}
@@ -543,6 +556,7 @@ if('serviceWorker' in navigator && window.isSecureContext && /^https?:$/.test(lo
     if($('importMode').value==='new')for(const [k,v] of Object.entries(defaultRules))$(k).value=v;
     $('uncheckedRules').value=[$('importMode').value==='merge'?$('uncheckedRules').value:'',...changes.skipped].filter(Boolean).join('; ');
     for (const [id,value] of changes) $(id).value=value;
+    syncClubRule(Number($('minClub').value)>0);
     $('preset').value='custom';
     if (changes.has('formation')) setFormation(); else clearResult();
     saveLocal();
@@ -680,7 +694,7 @@ if(location.hash.startsWith('#squad=')){
  req.rates={};for(const [k,v] of Object.entries(input.rates||{})){if(!/^[A-Z]{2,3}-[A-Z]{2,3}$/.test(k)||!Number.isInteger(v)||v<0||v>999999)throw Error();req.rates[k]=v;}
  const f=formations[key],proposed={f,edges,req,preset:'Shared squad',formation:Array.from($('formation').options).find(o=>o.value===key).textContent,listed:false};
  inspectSquad(cards.map(c=>String(c[0])),null,data=>{clearResult();$('formation').value=key;$('preset').value='custom';for(const [k,v] of Object.entries(req)){if(k==='rates')$('rates').value=Object.entries(v).map(([key,c])=>key+' = '+c).join('\n');else if($(k).type==='checkbox')$(k).checked=v;else $(k).value=v;}
- $('edges').value=edges.map(p=>p.join('-')).join(',');$('listed').checked=false;saveLocal();active={f,edges,req,preset:'Shared squad',formation:$('formation').selectedOptions[0].textContent,listed:false};
+ syncClubRule(req.minClub>0);$('edges').value=edges.map(p=>p.join('-')).join(',');$('listed').checked=false;saveLocal();active={f,edges,req,preset:'Shared squad',formation:$('formation').selectedOptions[0].textContent,listed:false};
  searchSave={active,effort:1,done:1,running:false};choose(data.result);open.remove();$('status').textContent='Shared squad opened with the original player prices.';},new Map(cards.map(([id,price])=>[String(id),price])),proposed);
  }catch{$('status').textContent='Could not open this link. Check the URL and that all 11 cards are in your database.';}
  });$('status').before(open);

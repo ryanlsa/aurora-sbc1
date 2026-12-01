@@ -300,6 +300,53 @@ function swaps(i){
  }
  });
 }
+function renderSquadChoices(box,current,choices){
+ const labels={balanced:'Balanced value',cheapest:'Lowest spend',market:'Lowest player cost',fewest:'Fewest modifiers',listed:'Easiest to buy'};
+ const entries=Object.entries(choices||{}).filter(([key,result])=>labels[key]&&result?.metrics.valid);
+ if(!entries.length)return;
+ const signature=r=>JSON.stringify(r.squad.map(p=>[String(p.id),p.modifierPath||'']));
+ const currentKey=signature(current);
+ const options=new Map([[currentKey,{result:current,labels:[]}]]);
+ for(const [key,result] of entries){
+   const id=signature(result);
+   if(!options.has(id))options.set(id,{result,labels:[]});
+   options.get(id).labels.push(labels[key]);
+ }
+ if(options.size===1){
+   const note=document.createElement('p');
+   note.textContent='One distinct squad found across: '+options.get(currentKey).labels.join(', ')+'.';
+   box.append(note);
+   return;
+ }
+ const details=document.createElement('details'),summary=document.createElement('summary');
+ summary.textContent='Compare squads ('+options.size+')';details.append(summary);
+ const scroll=document.createElement('div');scroll.style.overflowX='auto';details.append(scroll);
+ const table=document.createElement('table');table.setAttribute('aria-label','Squad comparison');scroll.append(table);
+ const header=table.createTHead().insertRow(),body=table.createTBody();
+ const metrics=[
+   ['Coins to spend',r=>fmt(r.metrics.total)],
+   ['Owned cards used',r=>r.squad.filter(p=>p.owned).length],
+   ['Balanced score',r=>fmt(r.metrics.balancedCost)],
+   ['Modifier fees',r=>fmt(r.metrics.fees)],
+   ['Unconfirmed purchases',r=>r.metrics.unlisted],
+   ['Rating',r=>r.metrics.rating],['Chemistry',r=>r.metrics.chem],
+   ['Requirements',r=>r.metrics.valid?'Pass':'Near miss']
+ ];
+ const rows=metrics.map(([label])=>{
+   const row=body.insertRow(),th=document.createElement('th');th.scope='row';th.textContent=label;row.append(th);return row;
+ });
+ header.append(document.createElement('td'));
+ const actions=body.insertRow(),actionHeading=document.createElement('th');actionHeading.scope='row';actionHeading.textContent='View squad';actions.append(actionHeading);
+ for(const [id,{result,labels:titles}] of options){
+   const selected=id===currentKey,th=document.createElement('th');th.scope='col';
+   th.textContent=titles.join(' / ')||(selected?'Current squad':'Alternative');header.append(th);
+   metrics.forEach(([,read],i)=>{rows[i].insertCell().textContent=read(result)??'Unknown';});
+   const cell=actions.insertCell();
+   if(selected)cell.textContent='On pitch';
+   else cell.append(action('Show on pitch',()=>{choose(result);const panel=$('workbench').querySelector('details');if(panel){panel.open=true;panel.querySelector('summary').focus();}}));
+ }
+ box.append(details);
+}
 function refreshBench(){
  if(!best)return;
  const box=$('workbench');box.replaceChildren();$('shareLink').disabled=false;$('reserve').disabled=!best.metrics.valid;
@@ -311,7 +358,7 @@ function refreshBench(){
  if(m.balancedCost!=null){const info=document.createElement('small');info.textContent='Balanced score '+fmt(m.balancedCost)+' = coins to spend + '+fmt(m.ownedCost)+' for owned cards (80% of their value).'+(m.unknown?' Unpriced cards use a rating-based estimate when available.':'');box.append(info);}
  const stamp=document.createElement('small');stamp.textContent=active.priceStamp?'Aurora prices checked '+new Date(active.priceStamp).toLocaleString():'Prices reflect the snapshot used for this squad.';box.append(stamp);
  const shopping=document.createElement('p');shopping.textContent='Modifiers: '+([...routes].map(([k,v])=>v+'× '+k).join(', ')||'none')+' · '+fmt(m.fees??((m.items||0)*(active.req.modPrice||0)))+' coins at your entered price';box.append(shopping);
- for(const [key,r] of Object.entries(searchSave?.choices||{})){if(r)box.append(action(({balanced:'Balanced value',cheapest:'Lowest spend',market:'Lowest player cost',fewest:'Fewest modifiers',listed:'Easiest to buy'})[key],()=>choose(r)));}
+ renderSquadChoices(box,best,searchSave?.choices);
  const select=document.createElement('select');select.setAttribute('aria-label','Player to replace');best.squad.forEach((p,i)=>select.add(new Option(active.f.slots[i][0]+' · '+p.name+' · '+m.individual[i]+' chem',i)));box.append(select,action('Find replacements',()=>swaps(+select.value)));
  const options=document.createElement('div');options.id='swapChoices';box.append(options);
 }

@@ -3,7 +3,7 @@ const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./ico
 const OCR=['ocr.min.js','worker.min.js','reader-core.wasm.js','eng.traineddata.gz'].map(file=>new URL(file,self.registration.scope).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
- await cache.addAll(CORE);
+ await cache.addAll(CORE.map(path=>new Request(path,{cache:'reload'})));
  await Promise.allSettled(OCR.map(url=>cache.add(url)));
  await self.skipWaiting();
 })()));

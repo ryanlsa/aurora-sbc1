@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Version history · SBC Lab</title>
+<style>
+  :root{color-scheme:dark;font:16px system-ui,sans-serif;background:#101820;color:#eef4f8}
+  body{max-width:52rem;margin:0 auto;padding:1.5rem}
+  a{color:#74dfad;text-underline-offset:.22em}
+  h1{margin-bottom:.3rem} h2{font-size:1.2rem;line-height:1.4;margin-top:0}
+  p,li{line-height:1.55}
+  article{padding:1rem 1.25rem;border:1px solid #344753;border-radius:.75rem;margin:1rem 0;background:#17242d}
+  ul{padding-left:1.25rem}
+  a:focus-visible{outline:2px solid #74dfad;outline-offset:4px}
+</style>
+</head>
+<body>
+<header>
+  <a href="./">← SBC Lab</a>
+  <h1>Version history</h1>
+  <p><a href="https://github.com/ryanlsa/aurora-sbc1/blob/main/CHANGELOG.md">Changelog on GitHub</a> · <a href="https://github.com/ryanlsa/aurora-sbc1/pulls">Open pull requests</a></p>
+</header>
+<main id="history" aria-label="Patch notes"><p role="status">Loading patch notes…</p></main>
+<noscript><p><a href="./CHANGELOG.md">Read the patch notes</a></p></noscript>
+<script>
+const historyList = document.getElementById('history');
+const canonical = 'https://raw.githubusercontent.com/ryanlsa/aurora-sbc1/main/CHANGELOG.md';
+function render(markdown) {
+  const articles = document.createDocumentFragment();
+  let article, list;
+  for (const line of markdown.split(/\r?\n/)) {
+    if (line.startsWith('## ')) {
+      article = document.createElement('article');
+      const heading = document.createElement('h2');
+      heading.textContent = line.slice(3);
+      list = document.createElement('ul');
+      article.append(heading, list);
+      articles.append(article);
+    } else if (article && line.startsWith('- ')) {
+      const item = document.createElement('li');
+      item.textContent = line.slice(2).replace(/`([^`]+)`/g, '$1');
+      list.append(item);
+    } else if (article) {
+      const match = line.match(/^\[(GitHub (?:PR #\d+|[a-f0-9]{7}))\]\((https:\/\/github\.com\/ryanlsa\/aurora-sbc1\/(?:pull\/\d+|commit\/[a-f0-9]{40}))\)$/);
+      if (!match) continue;
+      const link = document.createElement('a');
+      link.href = match[2];
+      link.textContent = match[1];
+      article.append(link);
+    }
+  }
+  if (!articles.childElementCount) throw new Error('No patch notes found');
+  historyList.replaceChildren(articles);
+}
+async function load(url) {
+  const response = await fetch(url, {cache:'no-cache', signal:AbortSignal.timeout(4000)});
+  if (!response.ok) throw new Error('Patch notes unavailable');
+  render(await response.text());
+}
+load(canonical).catch(() => load('./CHANGELOG.md')).catch(() => {
+  historyList.textContent = 'Patch notes are temporarily unavailable. Use the changelog link above.';
+});
+</script>
+</body>
+</html>

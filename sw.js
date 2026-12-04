@@ -1,5 +1,5 @@
-const CACHE='aurora-sbc-v25';
-const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='aurora-sbc-v26';
+const CORE=['./','./index.html','./updates.html','./CHANGELOG.md','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 const OCR=['ocr.min.js','worker.min.js','reader-core.wasm.js','eng.traineddata.gz'].map(file=>new URL(file,self.registration.scope).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);

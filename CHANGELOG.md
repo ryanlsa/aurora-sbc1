@@ -1,0 +1,168 @@
+# SBC Lab version history
+
+Updates to the solver on the main branch, newest first. Each entry links to its pull request or commit.
+
+[Open pull requests](https://github.com/ryanlsa/aurora-sbc1/pulls)
+
+## 2026-12-02 · Pin an exact card
+
+- Choose a card and a pitch position. The solver keeps that exact version in qualifying squads, respects the coin budget and preserves the pin in shared links.
+
+[GitHub PR #7](https://github.com/ryanlsa/aurora-sbc1/pull/7)
+
+## 2026-12-01 · Aurora market price refresh
+
+- Published an updated card price and listing snapshot.
+
+[GitHub 6f0cbf2](https://github.com/ryanlsa/aurora-sbc1/commit/6f0cbf2ab4cd5ab248626d7337ee26000cc85a6c)
+
+## 2026-12-01 · Aurora market price refresh
+
+- Published an updated card price and listing snapshot.
+
+[GitHub b6c0549](https://github.com/ryanlsa/aurora-sbc1/commit/b6c0549291d2881eb3ddcea7942292f630c7cda7)
+
+## 2026-12-01 · Compare SBC squads
+
+- Compare spending, owned players used, modifier costs, rating and chemistry side by side. Identical selections share a column.
+
+[GitHub PR #5](https://github.com/ryanlsa/aurora-sbc1/pull/5)
+
+## 2026-12-01 · Solver feature roadmap
+
+- Recorded the research and shortlist for coin budgets, comparisons, exact-card pins and planning multiple league SBCs together.
+
+[GitHub PR #6](https://github.com/ryanlsa/aurora-sbc1/pull/6)
+
+## 2026-12-01 · Hard coin budget
+
+- Cap spending on player purchases and modifiers. A zero budget allows squads that need no additional coins.
+
+[GitHub PR #4](https://github.com/ryanlsa/aurora-sbc1/pull/4)
+
+## 2026-12-01 · Better use of owned players
+
+- Balanced search counts coins to spend plus 80% of the estimated value of owned cards. Lowest spend remains available as a separate result.
+
+[GitHub PR #3](https://github.com/ryanlsa/aurora-sbc1/pull/3)
+
+## 2026-11-30 · Hourly Aurora price updates
+
+- Scheduled a price snapshot at 17 minutes past the hour and kept a manual refresh option in GitHub Actions.
+
+[GitHub PR #2](https://github.com/ryanlsa/aurora-sbc1/pull/2)
+
+## 2026-11-30 · Optional Club XI rules
+
+- Club requirements start off. Turning the option off clears the club and minimum, while explicit club challenges still work.
+
+[GitHub PR #1](https://github.com/ryanlsa/aurora-sbc1/pull/1)
+
+## 2026-11-30 · Aurora database and price feed refresh
+
+- Updated the bundled 76+ card database and added a separate price snapshot the solver can load.
+
+[GitHub 4d5eaa7](https://github.com/ryanlsa/aurora-sbc1/commit/4d5eaa71d2417407ed992e14de1b47d74b0403f3)
+
+## 2026-11-27 · Faster candidate search
+
+- Reused chemistry-linked candidate pools and sampled from the existing price order.
+
+[GitHub 5f6f53a](https://github.com/ryanlsa/aurora-sbc1/commit/5f6f53a69126b6258b74eabc7de56d678e783ec0)
+
+## 2026-11-27 · Club requirements for league SBCs
+
+- Added club suggestions and a shortcut for requiring an entire XI from the same club.
+
+[GitHub 85de857](https://github.com/ryanlsa/aurora-sbc1/commit/85de857e7c43c24a740f8ecc40157a8bfe2ed470)
+
+## 2026-11-27 · Solver and rule-checking fixes
+
+- Updated chemistry and special-card links, added more challenge rules and rejected some impossible searches before running.
+
+[GitHub df098b0](https://github.com/ryanlsa/aurora-sbc1/commit/df098b0bf0fabeba53f64278f8323ba00ff87a99)
+
+## 2026-11-26 · Formation chemistry corrections
+
+- Updated formation links, including 4-4-2 (2), 4-3-3 (3) and 4-1-4-1, and migrated older default links.
+
+[GitHub c2e5beb](https://github.com/ryanlsa/aurora-sbc1/commit/c2e5beb5b695e28250a9acb91fd2c534707a5dcd)
+
+## 2026-11-26 · Import club screenshots
+
+- Added local screenshot recognition and a review screen for matching and marking owned cards.
+
+[GitHub b57d2fe](https://github.com/ryanlsa/aurora-sbc1/commit/b57d2fef92d3262d8cd6da4354c949d700fcf088)
+
+## 2026-11-26 · Easier club selection
+
+- Added ownership tick boxes, an owned-only view, more flexible player search and pagination.
+
+[GitHub 468f086](https://github.com/ryanlsa/aurora-sbc1/commit/468f086e8a72799ca27a1450d9851ac055fd6ff0)
+
+## 2026-11-26 · Search until a solution is found
+
+- Added a first-solution search mode with feedback about how many candidates were needed.
+
+[GitHub 2fdbdd8](https://github.com/ryanlsa/aurora-sbc1/commit/2fdbdd8e2085ebb6469eaea0940ca70fbd9fb1cf)
+
+## 2026-11-26 · Autosave and squad workbench
+
+- Added search persistence, shareable squad links, swap suggestions, club ownership and reservations, modifier pricing and offline screenshot reading.
+
+[GitHub 0eacf0e](https://github.com/ryanlsa/aurora-sbc1/commit/0eacf0e3316981f4e7c3ecb088314e2285f6e960)
+
+## 2026-11-26 · Share a solution
+
+- Added a shareable squad summary with positions, requirements, chemistry and costs.
+
+[GitHub 26a660d](https://github.com/ryanlsa/aurora-sbc1/commit/26a660d08594ae024759dc3f3a5e133f14ffaf26)
+
+## 2026-11-26 · Card artwork on the pitch
+
+- Added rarity-based card styling, player faces and dynamic images where available.
+
+[GitHub 110a69c](https://github.com/ryanlsa/aurora-sbc1/commit/110a69cccb67550d5342143d6cb8cd5eca61ab16)
+
+## 2026-11-26 · Position modifiers and flexible positions
+
+- Added options for chained position modifiers and playing cards out of position.
+
+[GitHub 3ddf16d](https://github.com/ryanlsa/aurora-sbc1/commit/3ddf16de5150cf19f93c38e9c73cb93941588570)
+
+## 2026-11-26 · Default database rated 76+
+
+- Replaced the bundled card pool with Aurora cards rated 76 and above and updated Aurora CSV import.
+
+[GitHub 3139278](https://github.com/ryanlsa/aurora-sbc1/commit/313927826b245660691f08a97fa26a9edb9578d0)
+
+## 2026-11-26 · More flexible challenge text
+
+- Expanded the parser to recognise more ways of expressing SBC requirements.
+
+[GitHub b0d8a9a](https://github.com/ryanlsa/aurora-sbc1/commit/b0d8a9a36db352169a443b674097ff80c97f3e82)
+
+## 2026-11-26 · Challenge dictation
+
+- Added voice and text input for entering SBC requirements with a review step.
+
+[GitHub 60dcaf8](https://github.com/ryanlsa/aurora-sbc1/commit/60dcaf8ccce769407a5dd9db4b594c530ccf4879)
+
+## 2026-11-26 · Same-league limit
+
+- Added a maximum number of players from one league to challenge settings.
+
+[GitHub 8a7d7ba](https://github.com/ryanlsa/aurora-sbc1/commit/8a7d7ba15671687e09f5bfdfaa8b804a9b0b7974)
+
+## 2026-11-26 · More formations
+
+- Expanded the formation selector and added position layouts and chemistry graphs for the new formations.
+
+[GitHub 3ee9434](https://github.com/ryanlsa/aurora-sbc1/commit/3ee9434ea546b1f543a5706468c1b7b84d3d45d0)
+
+## 2026-11-26 · First published SBC Lab
+
+- Introduced the browser solver, Aurora card data and CSV import, chemistry links, squad exports and offline installation.
+
+[GitHub 31c7da1](https://github.com/ryanlsa/aurora-sbc1/commit/31c7da132e25a07b13daa11aa727cb178b126623)
+

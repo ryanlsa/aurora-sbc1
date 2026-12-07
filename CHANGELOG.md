@@ -4,6 +4,89 @@ Updates to the solver on the main branch, newest first. Each entry links to its 
 
 [Open pull requests](https://github.com/ryanlsa/aurora-sbc1/pulls)
 
+## 2026-12-07 · Publish a synced solver changelog
+
+- Added a Version history page in SBC Lab that reads the same changelog as GitHub, with a deployed copy for offline access.
+- Backfilled all 27 main-branch updates, including PRs #1–#7, earlier uploads and the market snapshot refreshes.
+- Publish entries automatically for merged PRs, direct updates to main and successful market price snapshot runs. Entries link to their original PR or commit.
+
+[GitHub PR #8](https://github.com/ryanlsa/aurora-sbc1/pull/8)
+
+## 2026-12-07 · Show player cards in live club search
+
+- My Players now shows a responsive card grid right below the search bar as you type. Each matching version shows its rating, position, rarity, club, coin price and ownership status.
+- The gallery uses the existing Aurora frames and portraits with lazy loading and artwork fallbacks. Tick a card to mark the exact version as owned or open Card options to pin it.
+
+[GitHub PR #10](https://github.com/ryanlsa/aurora-sbc1/pull/10)
+
+## 2026-12-07 · Refresh Aurora cards and add club voice entry
+
+- Refreshed the bundled Aurora 21 catalogue and market prices from the 76+ player feed. The catalogue now contains 2,500 cards, with 76 additions.
+- Added voice or text batch entry under My Players. Say player names and optional ratings, review card versions, then save selected cards as owned. Existing ownership and protected cards are preserved.
+- Fixed cached catalogues hiding new cards after an update. In-progress searches restart against the new catalogue instead of restoring candidate indices from the old pool. Older price responses no longer replace newer pending data.
+
+[GitHub PR #9](https://github.com/ryanlsa/aurora-sbc1/pull/9)
+
+## 2026-12-06 · Aurora market price refresh
+
+- Published an updated card price and listing snapshot.
+
+[GitHub ae728f4](https://github.com/ryanlsa/aurora-sbc1/commit/ae728f4492cb13c07de674cdd6da15fc9473aa4e)
+
+## 2026-12-06 · Aurora market price refresh
+
+- Published an updated card price and listing snapshot.
+
+[GitHub bb48ae9](https://github.com/ryanlsa/aurora-sbc1/commit/bb48ae98d2fcc7ac1bb01a7b48a2abc6044c2123)
+
+## 2026-12-06 · Aurora market price refresh
+
+- Published an updated card price and listing snapshot.
+
+[GitHub 26b1bab](https://github.com/ryanlsa/aurora-sbc1/commit/26b1bab63182da9bd10963626121ed20571cf22b)
+
+## 2026-12-05 · Aurora market price refresh
+
+- Published an updated card price and listing snapshot.
+
+[GitHub bf7deba](https://github.com/ryanlsa/aurora-sbc1/commit/bf7deba7d2b11d21042caeb96bca21055d62934c)
+
+## 2026-12-05 · Aurora market price refresh
+
+- Published an updated card price and listing snapshot.
+
+[GitHub 245a546](https://github.com/ryanlsa/aurora-sbc1/commit/245a546996f9a5e74596fa6b4625eb4db6a77f69)
+
+## 2026-12-05 · Aurora market price refresh
+
+- Published an updated card price and listing snapshot.
+
+[GitHub 1e3b2b4](https://github.com/ryanlsa/aurora-sbc1/commit/1e3b2b42d95e4a8bebc6e0c77c4bcdfe60144b48)
+
+## 2026-12-04 · Aurora market price refresh
+
+- Published an updated card price and listing snapshot.
+
+[GitHub 74f2e29](https://github.com/ryanlsa/aurora-sbc1/commit/74f2e290dbb2ea4468106bef4450c5e1d73d4135)
+
+## 2026-12-04 · Aurora market price refresh
+
+- Published an updated card price and listing snapshot.
+
+[GitHub 6cc6013](https://github.com/ryanlsa/aurora-sbc1/commit/6cc6013e54a84a70689d46dc0d352709d56ed6e3)
+
+## 2026-12-03 · Aurora market price refresh
+
+- Published an updated card price and listing snapshot.
+
+[GitHub 7813939](https://github.com/ryanlsa/aurora-sbc1/commit/781393972f6f3b9b271b4d7a1cf0905acdf75c10)
+
+## 2026-12-02 · Aurora market price refresh
+
+- Published an updated card price and listing snapshot.
+
+[GitHub 209ef71](https://github.com/ryanlsa/aurora-sbc1/commit/209ef71d41c38d04b27f0832df1484450eec1478)
+
 ## 2026-12-02 · Pin an exact card
 
 - Choose a card and a pitch position. The solver keeps that exact version in qualifying squads, respects the coin budget and preserves the pin in shared links.

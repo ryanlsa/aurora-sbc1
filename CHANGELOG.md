@@ -4,6 +4,12 @@ Updates to the solver on the main branch, newest first. Each entry links to its 
 
 [Open pull requests](https://github.com/ryanlsa/aurora-sbc1/pulls)
 
+## 2026-12-07 · Aurora market price refresh
+
+- Published an updated card price and listing snapshot.
+
+[GitHub 1518270](https://github.com/ryanlsa/aurora-sbc1/commit/15182707131d2958e0183ca98878797fdd1bfd89)
+
 ## 2026-12-07 · Add a No Icons checkbox to challenge settings
 
 - Added a No Icons checkbox in Challenge settings. It excludes standard and Aurora Icons from searches and replacement suggestions, even when owned. The setting is saved locally and included in shared squad links.

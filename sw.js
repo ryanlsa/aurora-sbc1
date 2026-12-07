@@ -5,6 +5,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CATALOGUE_CACHE);
  await cache.addAll(CORE.map(path=>new Request(path,{cache:'reload'})));
  await Promise.allSettled(OCR.map(url=>cache.add(url)));
+ await cache.add(new Request('./player-gallery.css',{cache:'reload'}));
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{

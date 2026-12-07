@@ -4,6 +4,14 @@ Updates to the solver on the main branch, newest first. Each entry links to its 
 
 [Open pull requests](https://github.com/ryanlsa/aurora-sbc1/pulls)
 
+## 2026-12-07 · Add a No Icons checkbox to challenge settings
+
+- Added a No Icons checkbox in Challenge settings. It excludes standard and Aurora Icons from searches and replacement suggestions, even when owned. The setting is saved locally and included in shared squad links.
+- A pinned Icon triggers a clear message explaining how to continue.
+- Existing solver regressions passed. Browser verification covered persistence, owned and pinned Icons, and a real search.
+
+[GitHub PR #12](https://github.com/ryanlsa/aurora-sbc1/pull/12)
+
 ## 2026-12-07 · Restore player card artwork in the deployed gallery
 
 - Fixed an older layout rule collapsing artwork in the player search grid. The gallery is available at desktop and mobile widths.

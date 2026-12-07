@@ -4,6 +4,14 @@ Updates to the solver on the main branch, newest first. Each entry links to its 
 
 [Open pull requests](https://github.com/ryanlsa/aurora-sbc1/pulls)
 
+## 2026-12-07 · Restore player card artwork in the deployed gallery
+
+- Fixed an older layout rule collapsing artwork in the player search grid. The gallery is available at desktop and mobile widths.
+- Updated the offline cache version so existing installs pick up the corrected stylesheet.
+- Reproduced with the deployed Vercel HTML and stylesheet at 1440px. Verified the updated stylesheet with the live page HTML.
+
+[GitHub PR #11](https://github.com/ryanlsa/aurora-sbc1/pull/11)
+
 ## 2026-12-07 · Publish a synced solver changelog
 
 - Added a Version history page in SBC Lab that reads the same changelog as GitHub, with a deployed copy for offline access.

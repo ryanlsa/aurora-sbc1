@@ -17,7 +17,7 @@
   border-radius:12px;
 }
 .player-gallery .club-row:has(input:checked) { border-color:var(--accent); }
-.player-gallery .pick { display:block; padding:6px; margin:0; }
+#lookup .club-row .pick { display:block; padding:6px; margin:0; }
 .gallery-art { display:block; position:relative; aspect-ratio:1/1.16; isolation:isolate; }
 .gallery-art .foil {
   position:absolute;

@@ -8,6 +8,12 @@ Updates to the solver on the main branch, newest first. Each entry links to its 
 
 - Published an updated card price and listing snapshot.
 
+[GitHub d927298](https://github.com/ryanlsa/aurora-sbc1/commit/d9272984a15adcb06d4cf17b2a09277361adebf0)
+
+## 2026-12-07 · Aurora market price refresh
+
+- Published an updated card price and listing snapshot.
+
 [GitHub 1518270](https://github.com/ryanlsa/aurora-sbc1/commit/15182707131d2958e0183ca98878797fdd1bfd89)
 
 ## 2026-12-07 · Add a No Icons checkbox to challenge settings

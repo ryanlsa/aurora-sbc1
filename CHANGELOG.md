@@ -4,6 +4,12 @@ Updates to the solver on the main branch, newest first. Each entry links to its 
 
 [Open pull requests](https://github.com/ryanlsa/aurora-sbc1/pulls)
 
+## 2026-12-17 · Aurora market price refresh
+
+- Published an updated card price and listing snapshot.
+
+[GitHub 9c348d4](https://github.com/ryanlsa/aurora-sbc1/commit/9c348d467310477b553809f9f4aa360630c367ea)
+
 ## 2026-12-16 · Aurora market price refresh
 
 - Published an updated card price and listing snapshot.
